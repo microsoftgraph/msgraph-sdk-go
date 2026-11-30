@@ -38,6 +38,8 @@ func CreatePrinterBaseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewPrinter(), nil
 				case "#microsoft.graph.printerShare":
 					return NewPrinterShare(), nil
+				case "#microsoft.graph.pullPrintPrinter":
+					return NewPullPrintPrinter(), nil
 				}
 			}
 		}

@@ -12,14 +12,15 @@ type SubjectType int
 
 const (
 	USER_SUBJECTTYPE               = 1
-	UNKNOWNFUTUREVALUE_SUBJECTTYPE = 2
-	PROVISIONINGOBJECT_SUBJECTTYPE = 4
+	AGENTIDENTITY_SUBJECTTYPE      = 2
+	UNKNOWNFUTUREVALUE_SUBJECTTYPE = 4
+	PROVISIONINGOBJECT_SUBJECTTYPE = 8
 )
 
 func (i SubjectType) String() string {
 	var values []string
-	options := []string{"user", "unknownFutureValue", "provisioningObject"}
-	for p := 0; p < 3; p++ {
+	options := []string{"user", "agentIdentity", "unknownFutureValue", "provisioningObject"}
+	for p := 0; p < 4; p++ {
 		mantis := SubjectType(int(math.Pow(2, float64(p))))
 		if i&mantis == mantis {
 			values = append(values, options[p])
@@ -35,6 +36,8 @@ func ParseSubjectType(v string) (any, error) {
 		switch str {
 		case "user":
 			result |= USER_SUBJECTTYPE
+		case "agentIdentity":
+			result |= AGENTIDENTITY_SUBJECTTYPE
 		case "unknownFutureValue":
 			result |= UNKNOWNFUTUREVALUE_SUBJECTTYPE
 		case "provisioningObject":

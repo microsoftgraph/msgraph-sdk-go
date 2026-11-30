@@ -37,6 +37,8 @@ func CreatePrintOperationFromDiscriminatorValue(parseNode i878a80d2330e89d268963
 				switch *mappingValue {
 				case "#microsoft.graph.printerCreateOperation":
 					return NewPrinterCreateOperation(), nil
+				case "#microsoft.graph.pullPrintPrinterCreateOperation":
+					return NewPullPrintPrinterCreateOperation(), nil
 				}
 			}
 		}

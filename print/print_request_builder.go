@@ -116,6 +116,12 @@ func (m *PrintRequestBuilder) Printers() *PrintersRequestBuilder {
 	return NewPrintersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// PullPrintPrinters provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.
+// returns a *PullPrintPrintersRequestBuilder when successful
+func (m *PrintRequestBuilder) PullPrintPrinters() *PullPrintPrintersRequestBuilder {
+	return NewPullPrintPrintersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Services provides operations to manage the services property of the microsoft.graph.print entity.
 // returns a *ServicesRequestBuilder when successful
 func (m *PrintRequestBuilder) Services() *ServicesRequestBuilder {

@@ -120,6 +120,18 @@ func (m *LifecycleWorkflowsRequestBuilder) Insights() *LifecycleWorkflowsInsight
 	return NewLifecycleWorkflowsInsightsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// LifecyclePolicies provides operations to manage the lifecyclePolicies property of the microsoft.graph.identityGovernance.lifecycleWorkflowsContainer entity.
+// returns a *LifecycleWorkflowsLifecyclePoliciesRequestBuilder when successful
+func (m *LifecycleWorkflowsRequestBuilder) LifecyclePolicies() *LifecycleWorkflowsLifecyclePoliciesRequestBuilder {
+	return NewLifecycleWorkflowsLifecyclePoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// LifecyclePolicyPriorityConfigurations provides operations to manage the lifecyclePolicyPriorityConfigurations property of the microsoft.graph.identityGovernance.lifecycleWorkflowsContainer entity.
+// returns a *LifecycleWorkflowsLifecyclePolicyPriorityConfigurationsRequestBuilder when successful
+func (m *LifecycleWorkflowsRequestBuilder) LifecyclePolicyPriorityConfigurations() *LifecycleWorkflowsLifecyclePolicyPriorityConfigurationsRequestBuilder {
+	return NewLifecycleWorkflowsLifecyclePolicyPriorityConfigurationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Patch update the navigation property lifecycleWorkflows in identityGovernance
 // returns a LifecycleWorkflowsContainerable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
