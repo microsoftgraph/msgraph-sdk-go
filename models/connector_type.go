@@ -7,11 +7,12 @@ type ConnectorType int
 
 const (
 	SAPIAG_CONNECTORTYPE ConnectorType = iota
+	SAPAC_CONNECTORTYPE
 	UNKNOWNFUTUREVALUE_CONNECTORTYPE
 )
 
 func (i ConnectorType) String() string {
-	return []string{"sapIag", "unknownFutureValue"}[i]
+	return []string{"sapIag", "sapAc", "unknownFutureValue"}[i]
 }
 
 func ParseConnectorType(v string) (any, error) {
@@ -19,6 +20,8 @@ func ParseConnectorType(v string) (any, error) {
 	switch v {
 	case "sapIag":
 		result = SAPIAG_CONNECTORTYPE
+	case "sapAc":
+		result = SAPAC_CONNECTORTYPE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_CONNECTORTYPE
 	default:

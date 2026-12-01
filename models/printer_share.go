@@ -136,6 +136,16 @@ func (m *PrinterShare) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["holdJobsForSecureRelease"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHoldJobsForSecureRelease(val)
+		}
+		return nil
+	}
 	res["printer"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreatePrinterFromDiscriminatorValue)
 		if err != nil {
@@ -143,6 +153,16 @@ func (m *PrinterShare) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		if val != nil {
 			m.SetPrinter(val.(Printerable))
+		}
+		return nil
+	}
+	res["pullPrintPrinter"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePullPrintPrinterFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPullPrintPrinter(val.(PullPrintPrinterable))
 		}
 		return nil
 	}
@@ -159,7 +179,20 @@ func (m *PrinterShare) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 	return res
 }
 
-// GetPrinter gets the printer property value. The printer that this printer share is related to.
+// GetHoldJobsForSecureRelease gets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+// returns a *bool when successful
+func (m *PrinterShare) GetHoldJobsForSecureRelease() *bool {
+	val, err := m.GetBackingStore().Get("holdJobsForSecureRelease")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
+}
+
+// GetPrinter gets the printer property value. The printer associated with this printer share.
 // returns a Printerable when successful
 func (m *PrinterShare) GetPrinter() Printerable {
 	val, err := m.GetBackingStore().Get("printer")
@@ -168,6 +201,19 @@ func (m *PrinterShare) GetPrinter() Printerable {
 	}
 	if val != nil {
 		return val.(Printerable)
+	}
+	return nil
+}
+
+// GetPullPrintPrinter gets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+// returns a PullPrintPrinterable when successful
+func (m *PrinterShare) GetPullPrintPrinter() PullPrintPrinterable {
+	val, err := m.GetBackingStore().Get("pullPrintPrinter")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(PullPrintPrinterable)
 	}
 	return nil
 }
@@ -228,7 +274,19 @@ func (m *PrinterShare) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
+		err = writer.WriteBoolValue("holdJobsForSecureRelease", m.GetHoldJobsForSecureRelease())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("printer", m.GetPrinter())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteObjectValue("pullPrintPrinter", m.GetPullPrintPrinter())
 		if err != nil {
 			return err
 		}
@@ -274,9 +332,25 @@ func (m *PrinterShare) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97
 	}
 }
 
-// SetPrinter sets the printer property value. The printer that this printer share is related to.
+// SetHoldJobsForSecureRelease sets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+func (m *PrinterShare) SetHoldJobsForSecureRelease(value *bool) {
+	err := m.GetBackingStore().Set("holdJobsForSecureRelease", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetPrinter sets the printer property value. The printer associated with this printer share.
 func (m *PrinterShare) SetPrinter(value Printerable) {
 	err := m.GetBackingStore().Set("printer", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetPullPrintPrinter sets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+func (m *PrinterShare) SetPullPrintPrinter(value PullPrintPrinterable) {
+	err := m.GetBackingStore().Set("pullPrintPrinter", value)
 	if err != nil {
 		panic(err)
 	}
@@ -297,12 +371,16 @@ type PrinterShareable interface {
 	GetAllowedGroups() []Groupable
 	GetAllowedUsers() []Userable
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetHoldJobsForSecureRelease() *bool
 	GetPrinter() Printerable
+	GetPullPrintPrinter() PullPrintPrinterable
 	GetViewPoint() PrinterShareViewpointable
 	SetAllowAllUsers(value *bool)
 	SetAllowedGroups(value []Groupable)
 	SetAllowedUsers(value []Userable)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetHoldJobsForSecureRelease(value *bool)
 	SetPrinter(value Printerable)
+	SetPullPrintPrinter(value PullPrintPrinterable)
 	SetViewPoint(value PrinterShareViewpointable)
 }

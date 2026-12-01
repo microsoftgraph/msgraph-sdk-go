@@ -156,6 +156,12 @@ func (m *SharesPrinterShareItemRequestBuilder) Printer() *SharesItemPrinterReque
 	return NewSharesItemPrinterRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// PullPrintPrinter provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+// returns a *SharesItemPullPrintPrinterRequestBuilder when successful
+func (m *SharesPrinterShareItemRequestBuilder) PullPrintPrinter() *SharesItemPullPrintPrinterRequestBuilder {
+	return NewSharesItemPullPrintPrinterRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation delete a printer share (unshare the associated printer). This action can't be undone. If the printer is shared again in the future, any Windows users who had previously installed the printer needs to discover and reinstall it.
 // returns a *RequestInformation when successful
 func (m *SharesPrinterShareItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *SharesPrinterShareItemRequestBuilderDeleteRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

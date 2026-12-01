@@ -1426,6 +1426,10 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewProvisioningObjectSummary(), nil
 				case "#microsoft.graph.publicKeyInfrastructureRoot":
 					return NewPublicKeyInfrastructureRoot(), nil
+				case "#microsoft.graph.pullPrintPrinter":
+					return NewPullPrintPrinter(), nil
+				case "#microsoft.graph.pullPrintPrinterCreateOperation":
+					return NewPullPrintPrinterCreateOperation(), nil
 				case "#microsoft.graph.qrCode":
 					return NewQrCode(), nil
 				case "#microsoft.graph.qrCodePinAuthenticationMethod":

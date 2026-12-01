@@ -110,6 +110,12 @@ func (m *ItemMailFoldersItemChildFoldersMailFolderItemRequestBuilder) Get(ctx co
 	return res.(iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.MailFolderable), nil
 }
 
+// ImportMime provides operations to call the importMime method.
+// returns a *ItemMailFoldersItemChildFoldersItemImportMimeRequestBuilder when successful
+func (m *ItemMailFoldersItemChildFoldersMailFolderItemRequestBuilder) ImportMime() *ItemMailFoldersItemChildFoldersItemImportMimeRequestBuilder {
+	return NewItemMailFoldersItemChildFoldersItemImportMimeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // MessageRules provides operations to manage the messageRules property of the microsoft.graph.mailFolder entity.
 // returns a *ItemMailFoldersItemChildFoldersItemMessageRulesRequestBuilder when successful
 func (m *ItemMailFoldersItemChildFoldersMailFolderItemRequestBuilder) MessageRules() *ItemMailFoldersItemChildFoldersItemMessageRulesRequestBuilder {

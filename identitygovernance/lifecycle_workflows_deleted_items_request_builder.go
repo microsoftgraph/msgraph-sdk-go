@@ -94,6 +94,12 @@ func (m *LifecycleWorkflowsDeletedItemsRequestBuilder) Get(ctx context.Context, 
 	return res.(iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.DeletedItemContainerable), nil
 }
 
+// LifecyclePolicies provides operations to manage the lifecyclePolicies property of the microsoft.graph.deletedItemContainer entity.
+// returns a *LifecycleWorkflowsDeletedItemsLifecyclePoliciesRequestBuilder when successful
+func (m *LifecycleWorkflowsDeletedItemsRequestBuilder) LifecyclePolicies() *LifecycleWorkflowsDeletedItemsLifecyclePoliciesRequestBuilder {
+	return NewLifecycleWorkflowsDeletedItemsLifecyclePoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation delete navigation property deletedItems for identityGovernance
 // returns a *RequestInformation when successful
 func (m *LifecycleWorkflowsDeletedItemsRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *LifecycleWorkflowsDeletedItemsRequestBuilderDeleteRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
