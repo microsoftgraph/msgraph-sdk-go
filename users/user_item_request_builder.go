@@ -366,6 +366,12 @@ func (m *UserItemRequestBuilder) LicenseDetails() *ItemLicenseDetailsRequestBuil
 	return NewItemLicenseDetailsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Lifecycle provides operations to manage the lifecycle property of the microsoft.graph.user entity.
+// returns a *ItemLifecycleRequestBuilder when successful
+func (m *UserItemRequestBuilder) Lifecycle() *ItemLifecycleRequestBuilder {
+	return NewItemLifecycleRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // MailboxSettings the mailboxSettings property
 // returns a *ItemMailboxSettingsRequestBuilder when successful
 func (m *UserItemRequestBuilder) MailboxSettings() *ItemMailboxSettingsRequestBuilder {
@@ -406,6 +412,24 @@ func (m *UserItemRequestBuilder) MemberOf() *ItemMemberOfRequestBuilder {
 // returns a *ItemMessagesRequestBuilder when successful
 func (m *UserItemRequestBuilder) Messages() *ItemMessagesRequestBuilder {
 	return NewItemMessagesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// MicrosoftGraphIdentityGovernanceAddSelfAsSponsor provides operations to call the addSelfAsSponsor method.
+// returns a *ItemMicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder when successful
+func (m *UserItemRequestBuilder) MicrosoftGraphIdentityGovernanceAddSelfAsSponsor() *ItemMicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder {
+	return NewItemMicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// MicrosoftGraphIdentityGovernanceAttest provides operations to call the attest method.
+// returns a *ItemMicrosoftGraphIdentityGovernanceAttestRequestBuilder when successful
+func (m *UserItemRequestBuilder) MicrosoftGraphIdentityGovernanceAttest() *ItemMicrosoftGraphIdentityGovernanceAttestRequestBuilder {
+	return NewItemMicrosoftGraphIdentityGovernanceAttestRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsor provides operations to call the removeSelfAsSponsor method.
+// returns a *ItemMicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder when successful
+func (m *UserItemRequestBuilder) MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsor() *ItemMicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder {
+	return NewItemMicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Notes provides operations to manage the notes property of the microsoft.graph.user entity.

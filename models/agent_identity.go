@@ -79,6 +79,46 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		return nil
 	}
+	res["lifecyclePolicyComplianceState"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseLifecyclePolicyComplianceState)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLifecyclePolicyComplianceState(val.(*LifecyclePolicyComplianceState))
+		}
+		return nil
+	}
+	res["lifecyclePolicyComplianceStateLastModifiedDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLifecyclePolicyComplianceStateLastModifiedDateTime(val)
+		}
+		return nil
+	}
+	res["lifecyclePolicyComplianceStateReason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLifecyclePolicyComplianceStateReason(val)
+		}
+		return nil
+	}
+	res["lifecyclePolicyNonComplianceDisablementDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLifecyclePolicyNonComplianceDisablementDateTime(val)
+		}
+		return nil
+	}
 	res["managerApplications"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfPrimitiveValues("uuid")
 		if err != nil {
@@ -112,6 +152,58 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	return res
+}
+
+// GetLifecyclePolicyComplianceState gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+// returns a *LifecyclePolicyComplianceState when successful
+func (m *AgentIdentity) GetLifecyclePolicyComplianceState() *LifecyclePolicyComplianceState {
+	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceState")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*LifecyclePolicyComplianceState)
+	}
+	return nil
+}
+
+// GetLifecyclePolicyComplianceStateLastModifiedDateTime gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+// returns a *Time when successful
+func (m *AgentIdentity) GetLifecyclePolicyComplianceStateLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateLastModifiedDateTime")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	}
+	return nil
+}
+
+// GetLifecyclePolicyComplianceStateReason gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+// returns a *string when successful
+func (m *AgentIdentity) GetLifecyclePolicyComplianceStateReason() *string {
+	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateReason")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
+// GetLifecyclePolicyNonComplianceDisablementDateTime gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+// returns a *Time when successful
+func (m *AgentIdentity) GetLifecyclePolicyNonComplianceDisablementDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	val, err := m.GetBackingStore().Get("lifecyclePolicyNonComplianceDisablementDateTime")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	}
+	return nil
 }
 
 // GetManagerApplications gets the managerApplications property value. The collection of application IDs designated as managers of this agent identity's backing agentIdentityBlueprint. Read-only; the value is server-managed and reflects the managerApplications of the backing agentIdentityBlueprint. To change the managers, an owner or administrator must update the managerApplications property on the backing agentIdentityBlueprint in the tenant where it's registered. For multitenant agent identity blueprints, admins in a tenant where the blueprint is only consumed can't make this change — they must ask an owner or administrator in the blueprint's home tenant. Not nullable. Returned only on $select.
@@ -158,6 +250,31 @@ func (m *AgentIdentity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 			return err
 		}
 	}
+	if m.GetLifecyclePolicyComplianceState() != nil {
+		cast := (*m.GetLifecyclePolicyComplianceState()).String()
+		err = writer.WriteStringValue("lifecyclePolicyComplianceState", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteTimeValue("lifecyclePolicyComplianceStateLastModifiedDateTime", m.GetLifecyclePolicyComplianceStateLastModifiedDateTime())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("lifecyclePolicyComplianceStateReason", m.GetLifecyclePolicyComplianceStateReason())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteTimeValue("lifecyclePolicyNonComplianceDisablementDateTime", m.GetLifecyclePolicyNonComplianceDisablementDateTime())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetSponsors() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSponsors()))
 		for i, v := range m.GetSponsors() {
@@ -189,6 +306,38 @@ func (m *AgentIdentity) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad9
 	}
 }
 
+// SetLifecyclePolicyComplianceState sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+func (m *AgentIdentity) SetLifecyclePolicyComplianceState(value *LifecyclePolicyComplianceState) {
+	err := m.GetBackingStore().Set("lifecyclePolicyComplianceState", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetLifecyclePolicyComplianceStateLastModifiedDateTime sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+func (m *AgentIdentity) SetLifecyclePolicyComplianceStateLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateLastModifiedDateTime", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetLifecyclePolicyComplianceStateReason sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+func (m *AgentIdentity) SetLifecyclePolicyComplianceStateReason(value *string) {
+	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateReason", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetLifecyclePolicyNonComplianceDisablementDateTime sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+func (m *AgentIdentity) SetLifecyclePolicyNonComplianceDisablementDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	err := m.GetBackingStore().Set("lifecyclePolicyNonComplianceDisablementDateTime", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetManagerApplications sets the managerApplications property value. The collection of application IDs designated as managers of this agent identity's backing agentIdentityBlueprint. Read-only; the value is server-managed and reflects the managerApplications of the backing agentIdentityBlueprint. To change the managers, an owner or administrator must update the managerApplications property on the backing agentIdentityBlueprint in the tenant where it's registered. For multitenant agent identity blueprints, admins in a tenant where the blueprint is only consumed can't make this change — they must ask an owner or administrator in the blueprint's home tenant. Not nullable. Returned only on $select.
 func (m *AgentIdentity) SetManagerApplications(value []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID) {
 	err := m.GetBackingStore().Set("managerApplications", value)
@@ -210,10 +359,18 @@ type AgentIdentityable interface {
 	ServicePrincipalable
 	GetAgentIdentityBlueprintId() *string
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetLifecyclePolicyComplianceState() *LifecyclePolicyComplianceState
+	GetLifecyclePolicyComplianceStateLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetLifecyclePolicyComplianceStateReason() *string
+	GetLifecyclePolicyNonComplianceDisablementDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetManagerApplications() []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
 	GetSponsors() []DirectoryObjectable
 	SetAgentIdentityBlueprintId(value *string)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetLifecyclePolicyComplianceState(value *LifecyclePolicyComplianceState)
+	SetLifecyclePolicyComplianceStateLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetLifecyclePolicyComplianceStateReason(value *string)
+	SetLifecyclePolicyNonComplianceDisablementDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetManagerApplications(value []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)
 	SetSponsors(value []DirectoryObjectable)
 }

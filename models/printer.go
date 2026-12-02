@@ -91,6 +91,32 @@ func (m *Printer) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
+	res["printerProvidedReleaseSupport"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePrinterProvidedReleaseSupportFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPrinterProvidedReleaseSupport(val.(PrinterProvidedReleaseSupportable))
+		}
+		return nil
+	}
+	res["pullPrintPrinters"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreatePullPrintPrinterFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]PullPrintPrinterable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(PullPrintPrinterable)
+				}
+			}
+			m.SetPullPrintPrinters(res)
+		}
+		return nil
+	}
 	res["registeredDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -175,6 +201,32 @@ func (m *Printer) GetLastSeenDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f307
 	return nil
 }
 
+// GetPrinterProvidedReleaseSupport gets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+// returns a PrinterProvidedReleaseSupportable when successful
+func (m *Printer) GetPrinterProvidedReleaseSupport() PrinterProvidedReleaseSupportable {
+	val, err := m.GetBackingStore().Get("printerProvidedReleaseSupport")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(PrinterProvidedReleaseSupportable)
+	}
+	return nil
+}
+
+// GetPullPrintPrinters gets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+// returns a []PullPrintPrinterable when successful
+func (m *Printer) GetPullPrintPrinters() []PullPrintPrinterable {
+	val, err := m.GetBackingStore().Get("pullPrintPrinters")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]PullPrintPrinterable)
+	}
+	return nil
+}
+
 // GetRegisteredDateTime gets the registeredDateTime property value. The DateTimeOffset when the printer was registered. Read-only.
 // returns a *Time when successful
 func (m *Printer) GetRegisteredDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -251,6 +303,24 @@ func (m *Printer) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
+		err = writer.WriteObjectValue("printerProvidedReleaseSupport", m.GetPrinterProvidedReleaseSupport())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetPullPrintPrinters() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPullPrintPrinters()))
+		for i, v := range m.GetPullPrintPrinters() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("pullPrintPrinters", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteTimeValue("registeredDateTime", m.GetRegisteredDateTime())
 		if err != nil {
 			return err
@@ -315,6 +385,22 @@ func (m *Printer) SetLastSeenDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6
 	}
 }
 
+// SetPrinterProvidedReleaseSupport sets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+func (m *Printer) SetPrinterProvidedReleaseSupport(value PrinterProvidedReleaseSupportable) {
+	err := m.GetBackingStore().Set("printerProvidedReleaseSupport", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetPullPrintPrinters sets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+func (m *Printer) SetPullPrintPrinters(value []PullPrintPrinterable) {
+	err := m.GetBackingStore().Set("pullPrintPrinters", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetRegisteredDateTime sets the registeredDateTime property value. The DateTimeOffset when the printer was registered. Read-only.
 func (m *Printer) SetRegisteredDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("registeredDateTime", value)
@@ -346,6 +432,8 @@ type Printerable interface {
 	GetHasPhysicalDevice() *bool
 	GetIsShared() *bool
 	GetLastSeenDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetPrinterProvidedReleaseSupport() PrinterProvidedReleaseSupportable
+	GetPullPrintPrinters() []PullPrintPrinterable
 	GetRegisteredDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetShares() []PrinterShareable
 	GetTaskTriggers() []PrintTaskTriggerable
@@ -353,6 +441,8 @@ type Printerable interface {
 	SetHasPhysicalDevice(value *bool)
 	SetIsShared(value *bool)
 	SetLastSeenDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetPrinterProvidedReleaseSupport(value PrinterProvidedReleaseSupportable)
+	SetPullPrintPrinters(value []PullPrintPrinterable)
 	SetRegisteredDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetShares(value []PrinterShareable)
 	SetTaskTriggers(value []PrintTaskTriggerable)

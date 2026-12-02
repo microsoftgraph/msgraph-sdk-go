@@ -298,6 +298,22 @@ func (m *CopilotPackage) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["owners"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreatePackageAccessEntityFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]PackageAccessEntityable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(PackageAccessEntityable)
+				}
+			}
+			m.SetOwners(res)
+		}
+		return nil
+	}
 	res["platform"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -471,6 +487,19 @@ func (m *CopilotPackage) GetOwnerId() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetOwners gets the owners property value. The owners property
+// returns a []PackageAccessEntityable when successful
+func (m *CopilotPackage) GetOwners() []PackageAccessEntityable {
+	val, err := m.GetBackingStore().Get("owners")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]PackageAccessEntityable)
 	}
 	return nil
 }
@@ -684,6 +713,18 @@ func (m *CopilotPackage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 			return err
 		}
 	}
+	if m.GetOwners() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetOwners()))
+		for i, v := range m.GetOwners() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("owners", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteStringValue("platform", m.GetPlatform())
 		if err != nil {
@@ -856,6 +897,14 @@ func (m *CopilotPackage) SetOwnerId(value *string) {
 	}
 }
 
+// SetOwners sets the owners property value. The owners property
+func (m *CopilotPackage) SetOwners(value []PackageAccessEntityable) {
+	err := m.GetBackingStore().Set("owners", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetPlatform sets the platform property value. The platform property
 func (m *CopilotPackage) SetPlatform(value *string) {
 	err := m.GetBackingStore().Set("platform", value)
@@ -945,6 +994,7 @@ type CopilotPackageable interface {
 	GetManifestId() *string
 	GetManifestVersion() *string
 	GetOwnerId() *string
+	GetOwners() []PackageAccessEntityable
 	GetPlatform() *string
 	GetPublisher() *string
 	GetRequestStatus() *CopilotPackageRequestStatus
@@ -968,6 +1018,7 @@ type CopilotPackageable interface {
 	SetManifestId(value *string)
 	SetManifestVersion(value *string)
 	SetOwnerId(value *string)
+	SetOwners(value []PackageAccessEntityable)
 	SetPlatform(value *string)
 	SetPublisher(value *string)
 	SetRequestStatus(value *CopilotPackageRequestStatus)

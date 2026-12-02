@@ -135,6 +135,18 @@ func (m *SharesItemJobsRequestBuilder) Post(ctx context.Context, body iadcd81124
 	return res.(iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.PrintJobable), nil
 }
 
+// Release provides operations to call the release method.
+// returns a *SharesItemJobsReleaseRequestBuilder when successful
+func (m *SharesItemJobsRequestBuilder) Release() *SharesItemJobsReleaseRequestBuilder {
+	return NewSharesItemJobsReleaseRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ReleaseWait provides operations to call the releaseWait method.
+// returns a *SharesItemJobsReleaseWaitRequestBuilder when successful
+func (m *SharesItemJobsRequestBuilder) ReleaseWait() *SharesItemJobsReleaseWaitRequestBuilder {
+	return NewSharesItemJobsReleaseWaitRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation retrieve a list of print jobs associated with the printerShare.
 // returns a *RequestInformation when successful
 func (m *SharesItemJobsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *SharesItemJobsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

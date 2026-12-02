@@ -15,7 +15,7 @@ type DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilderGetQueryParameters get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+// DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilderGetQueryParameters get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
 type DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -48,7 +48,7 @@ func NewDataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilder(rawUr
 	return NewDataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+// Get get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
 // returns a UsageRightsIncludedable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 // [Find more info here]
@@ -72,7 +72,7 @@ func (m *DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilder) Get
 	return res.(iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.UsageRightsIncludedable), nil
 }
 
-// ToGetRequestInformation get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+// ToGetRequestInformation get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
 // returns a *RequestInformation when successful
 func (m *DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *DataSecurityAndGovernanceSensitivityLabelsItemRightsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
