@@ -122,6 +122,22 @@ func (m *Print) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		}
 		return nil
 	}
+	res["pullPrintPrinters"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreatePullPrintPrinterFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]PullPrintPrinterable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(PullPrintPrinterable)
+				}
+			}
+			m.SetPullPrintPrinters(res)
+		}
+		return nil
+	}
 	res["services"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreatePrintServiceFromDiscriminatorValue)
 		if err != nil {
@@ -222,6 +238,19 @@ func (m *Print) GetPrinters() []Printerable {
 	return nil
 }
 
+// GetPullPrintPrinters gets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+// returns a []PullPrintPrinterable when successful
+func (m *Print) GetPullPrintPrinters() []PullPrintPrinterable {
+	val, err := m.GetBackingStore().Get("pullPrintPrinters")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]PullPrintPrinterable)
+	}
+	return nil
+}
+
 // GetServices gets the services property value. The list of available Universal Print service endpoints.
 // returns a []PrintServiceable when successful
 func (m *Print) GetServices() []PrintServiceable {
@@ -314,6 +343,18 @@ func (m *Print) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 			}
 		}
 		err := writer.WriteCollectionOfObjectValues("printers", cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetPullPrintPrinters() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPullPrintPrinters()))
+		for i, v := range m.GetPullPrintPrinters() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("pullPrintPrinters", cast)
 		if err != nil {
 			return err
 		}
@@ -414,6 +455,14 @@ func (m *Print) SetPrinters(value []Printerable) {
 	}
 }
 
+// SetPullPrintPrinters sets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+func (m *Print) SetPullPrintPrinters(value []PullPrintPrinterable) {
+	err := m.GetBackingStore().Set("pullPrintPrinters", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetServices sets the services property value. The list of available Universal Print service endpoints.
 func (m *Print) SetServices(value []PrintServiceable) {
 	err := m.GetBackingStore().Set("services", value)
@@ -455,6 +504,7 @@ type Printable interface {
 	GetOdataType() *string
 	GetOperations() []PrintOperationable
 	GetPrinters() []Printerable
+	GetPullPrintPrinters() []PullPrintPrinterable
 	GetServices() []PrintServiceable
 	GetSettings() PrintSettingsable
 	GetShares() []PrinterShareable
@@ -464,6 +514,7 @@ type Printable interface {
 	SetOdataType(value *string)
 	SetOperations(value []PrintOperationable)
 	SetPrinters(value []Printerable)
+	SetPullPrintPrinters(value []PullPrintPrinterable)
 	SetServices(value []PrintServiceable)
 	SetSettings(value PrintSettingsable)
 	SetShares(value []PrinterShareable)

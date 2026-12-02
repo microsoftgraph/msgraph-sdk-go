@@ -210,10 +210,22 @@ func (m *ServicePrincipalItemRequestBuilder) HomeRealmDiscoveryPolicies() *ItemH
 	return NewItemHomeRealmDiscoveryPoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Lifecycle provides operations to manage the lifecycle property of the microsoft.graph.servicePrincipal entity.
+// returns a *ItemLifecycleRequestBuilder when successful
+func (m *ServicePrincipalItemRequestBuilder) Lifecycle() *ItemLifecycleRequestBuilder {
+	return NewItemLifecycleRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // MemberOf provides operations to manage the memberOf property of the microsoft.graph.servicePrincipal entity.
 // returns a *ItemMemberOfRequestBuilder when successful
 func (m *ServicePrincipalItemRequestBuilder) MemberOf() *ItemMemberOfRequestBuilder {
 	return NewItemMemberOfRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// MicrosoftGraphIdentityGovernanceAttest provides operations to call the attest method.
+// returns a *ItemMicrosoftGraphIdentityGovernanceAttestRequestBuilder when successful
+func (m *ServicePrincipalItemRequestBuilder) MicrosoftGraphIdentityGovernanceAttest() *ItemMicrosoftGraphIdentityGovernanceAttestRequestBuilder {
+	return NewItemMicrosoftGraphIdentityGovernanceAttestRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Oauth2PermissionGrants provides operations to manage the oauth2PermissionGrants property of the microsoft.graph.servicePrincipal entity.

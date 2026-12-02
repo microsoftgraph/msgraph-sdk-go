@@ -144,6 +144,12 @@ func (m *PrintersPrinterItemRequestBuilder) Patch(ctx context.Context, body iadc
 	return res.(iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.Printerable), nil
 }
 
+// PullPrintPrinters provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.
+// returns a *PrintersItemPullPrintPrintersRequestBuilder when successful
+func (m *PrintersPrinterItemRequestBuilder) PullPrintPrinters() *PrintersItemPullPrintPrintersRequestBuilder {
+	return NewPrintersItemPullPrintPrintersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // RestoreFactoryDefaults provides operations to call the restoreFactoryDefaults method.
 // returns a *PrintersItemRestoreFactoryDefaultsRequestBuilder when successful
 func (m *PrintersPrinterItemRequestBuilder) RestoreFactoryDefaults() *PrintersItemRestoreFactoryDefaultsRequestBuilder {
