@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.108.0](https://github.com/microsoftgraph/msgraph-sdk-go/compare/v1.107.0...v1.108.0) (2026-12-02)
+
+
+### Features
+
+* **generation:** update request builders and models ([5f568c5](https://github.com/microsoftgraph/msgraph-sdk-go/commit/5f568c551cbf0dba2fa708adbbfe84a9e2bccda1))
+
 ## [1.107.0](https://github.com/microsoftgraph/msgraph-sdk-go/compare/v1.106.0...v1.107.0) (2026-11-20)
 
 
