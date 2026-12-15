@@ -3391,7 +3391,7 @@ func (m *User) GetSolutions() UserSolutionRootable {
 	return nil
 }
 
-// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 // returns a []DirectoryObjectable when successful
 func (m *User) GetSponsorOf() []DirectoryObjectable {
 	val, err := m.GetBackingStore().Get("sponsorOf")
@@ -5649,7 +5649,7 @@ func (m *User) SetSolutions(value UserSolutionRootable) {
 	}
 }
 
-// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 func (m *User) SetSponsorOf(value []DirectoryObjectable) {
 	err := m.GetBackingStore().Set("sponsorOf", value)
 	if err != nil {

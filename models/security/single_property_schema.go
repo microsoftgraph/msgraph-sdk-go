@@ -84,7 +84,7 @@ func (m *SinglePropertySchema) GetFieldDeserializers() map[string]func(i878a80d2
 	return res
 }
 
-// GetName gets the name property value. The name of the property.
+// GetName gets the name property value. The column name that appears as a property in a result row.
 // returns a *string when successful
 func (m *SinglePropertySchema) GetName() *string {
 	val, err := m.GetBackingStore().Get("name")
@@ -110,7 +110,7 @@ func (m *SinglePropertySchema) GetOdataType() *string {
 	return nil
 }
 
-// GetTypeEscaped gets the type property value. The type of the property.
+// GetTypeEscaped gets the type property value. The data type of the result column.
 // returns a *string when successful
 func (m *SinglePropertySchema) GetTypeEscaped() *string {
 	val, err := m.GetBackingStore().Get("typeEscaped")
@@ -165,7 +165,7 @@ func (m *SinglePropertySchema) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ec
 	m.backingStore = value
 }
 
-// SetName sets the name property value. The name of the property.
+// SetName sets the name property value. The column name that appears as a property in a result row.
 func (m *SinglePropertySchema) SetName(value *string) {
 	err := m.GetBackingStore().Set("name", value)
 	if err != nil {
@@ -181,7 +181,7 @@ func (m *SinglePropertySchema) SetOdataType(value *string) {
 	}
 }
 
-// SetTypeEscaped sets the type property value. The type of the property.
+// SetTypeEscaped sets the type property value. The data type of the result column.
 func (m *SinglePropertySchema) SetTypeEscaped(value *string) {
 	err := m.GetBackingStore().Set("typeEscaped", value)
 	if err != nil {
