@@ -138769,6 +138769,36 @@ github.com/microsoftgraph/msgraph-sdk-go/.invitations.InvitedUserSponsorsRequest
 github.com/microsoftgraph/msgraph-sdk-go/.invitations.InvitedUserSponsorsRequestBuilder::|public|ToGetRequestInformation(ctx:context.Context; requestConfiguration?:*InvitedUserSponsorsRequestBuilderGetRequestConfiguration):*RequestInformation
 github.com/microsoftgraph/msgraph-sdk-go/.invitations.InvitedUserSponsorsRequestBuilder::|public|urlTemplate:string
 github.com/microsoftgraph/msgraph-sdk-go/.invitations.InvitedUserSponsorsRequestBuilder::|public|WithUrl(rawUrl:string):*InvitedUserSponsorsRequestBuilder
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|constructor():void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|GetAdditionalData():map[string]any
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|GetBackingStore():BackingStore
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|getFieldDeserializers():map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|GetOdataType():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|GetReferenceId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|GetTypeEscaped():*A2aAuthorizationType
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|Serialize(writer:SerializationWriter):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|SetAdditionalData(value:map[string]any):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|SetBackingStore(value:BackingStore):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|SetOdataType(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|SetReferenceId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|public|SetTypeEscaped(value:*A2aAuthorizationType):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):Parsable
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|GetBackingStore():BackingStore
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|GetOdataType():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|GetReferenceId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|GetTypeEscaped():*A2aAuthorizationType
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|SetBackingStore(value:BackingStore):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|SetOdataType(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|SetReferenceId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable::|public|SetTypeEscaped(value:*A2aAuthorizationType):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationable~~>*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder; *ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackedModel; *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0000-none
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0001-oAuthPluginVault
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0002-apiKeyPluginVault
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0003-dynamicClientRegistration
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0004-connectionVault
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorizationType::0005-unknownFutureValue
+github.com/microsoftgraph/msgraph-sdk-go/.models.a2aAuthorization~~>A2aAuthorizationable
 github.com/microsoftgraph/msgraph-sdk-go/.models.aadUserConversationMember-->*ConversationMember
 github.com/microsoftgraph/msgraph-sdk-go/.models.aadUserConversationMember::|public|constructor():void
 github.com/microsoftgraph/msgraph-sdk-go/.models.aadUserConversationMember::|public|GetEmail():*string
@@ -141702,6 +141732,69 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.agentIdentityBlueprintPrincipal
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentIdentityBlueprintPrincipalable::|public|SetManagerApplications(value:[]i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentIdentityBlueprintPrincipalable::|public|SetSponsors(value:[]DirectoryObjectable):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentIdentityBlueprintPrincipalable~~>*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable; ServicePrincipalable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration-->*Entity
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|constructor():void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetA2aAuthorization():A2aAuthorizationable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetAgentCard():UntypedNodeable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetAgentIdentityBlueprintId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetAgentIdentityId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetCreatedBy():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetDescription():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetDisplayName():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|getFieldDeserializers():map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetLastPublishedBy():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetManagedByAppId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetOriginatingStore():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetOwnerIds():[]string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetSourceAgentId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetSourceCreatedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|GetSourceLastModifiedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|OdataType:*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|Serialize(writer:SerializationWriter):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetA2aAuthorization(value:A2aAuthorizationable):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetAgentCard(value:UntypedNodeable):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetAgentIdentityBlueprintId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetAgentIdentityId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetCreatedBy(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetDescription(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetDisplayName(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetLastPublishedBy(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetManagedByAppId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetOriginatingStore(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetOwnerIds(value:[]string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetSourceAgentId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetSourceCreatedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|public|SetSourceLastModifiedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistration::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):Parsable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetA2aAuthorization():A2aAuthorizationable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetAgentCard():UntypedNodeable
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetAgentIdentityBlueprintId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetAgentIdentityId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetCreatedBy():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetDescription():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetDisplayName():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetLastPublishedBy():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetManagedByAppId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetOriginatingStore():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetOwnerIds():[]string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetSourceAgentId():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetSourceCreatedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|GetSourceLastModifiedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetA2aAuthorization(value:A2aAuthorizationable):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetAgentCard(value:UntypedNodeable):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetAgentIdentityBlueprintId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetAgentIdentityId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetCreatedBy(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetDescription(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetDisplayName(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetLastPublishedBy(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetManagedByAppId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetOriginatingStore(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetOwnerIds(value:[]string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetSourceAgentId(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetSourceCreatedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable::|public|SetSourceLastModifiedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.agentRegistrationable~~>Entityable; *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentUser-->*User
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentUser::|public|constructor():void
 github.com/microsoftgraph/msgraph-sdk-go/.models.agentUser::|public|getFieldDeserializers():map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error
@@ -153043,6 +153136,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembershipType::0000-sta
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembershipType::0001-private
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembershipType::0002-unknownFutureValue
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembershipType::0003-shared
+github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembershipType::0004-unTyped
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembersNotificationRecipient-->*TeamworkNotificationRecipient
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembersNotificationRecipient::|public|constructor():void
 github.com/microsoftgraph/msgraph-sdk-go/.models.channelMembersNotificationRecipient::|public|GetChannelId():*string
@@ -158178,6 +158272,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|pub
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|getFieldDeserializers():map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|GetIdentifier():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|GetOdataType():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|GetPackageVersion():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|GetRequestedBy():EmailAddressable
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|GetRequestedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|Serialize(writer:SerializationWriter):void
@@ -158187,6 +158282,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|pub
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetBackingStore(value:BackingStore):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetIdentifier(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetOdataType(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetPackageVersion(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetRequestedBy(value:EmailAddressable):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|public|SetRequestedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfo::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):Parsable
@@ -158195,6 +158291,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetBackingStore():BackingStore
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetIdentifier():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetOdataType():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetPackageVersion():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetRequestedBy():EmailAddressable
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|GetRequestedDateTime():*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetAdditionalMetadata(value:UntypedNodeable):void
@@ -158202,6 +158299,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetBackingStore(value:BackingStore):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetIdentifier(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetOdataType(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetPackageVersion(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetRequestedBy(value:EmailAddressable):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable::|public|SetRequestedDateTime(value:*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.copilotPackageRequestInfoable~~>*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder; *ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackedModel; *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -171752,6 +171850,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetIsManagementR
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetIsSubscribedByMail():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetLicenseProcessingState():LicenseProcessingStateable
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetMail():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetMailboxId():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetMailEnabled():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetMailNickname():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|GetMemberOf():[]DirectoryObjectable
@@ -171833,6 +171932,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetIsManagementR
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetIsSubscribedByMail(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetLicenseProcessingState(value:LicenseProcessingStateable):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetMail(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetMailboxId(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetMailEnabled(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetMailNickname(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.group::|public|SetMemberOf(value:[]DirectoryObjectable):void
@@ -171913,6 +172013,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetIsManagem
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetIsSubscribedByMail():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetLicenseProcessingState():LicenseProcessingStateable
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetMail():*string
+github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetMailboxId():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetMailEnabled():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetMailNickname():*string
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|GetMemberOf():[]DirectoryObjectable
@@ -171992,6 +172093,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetIsManagem
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetIsSubscribedByMail(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetLicenseProcessingState(value:LicenseProcessingStateable):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetMail(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetMailboxId(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetMailEnabled(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetMailNickname(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.models.groupable::|public|SetMemberOf(value:[]DirectoryObjectable):void
@@ -275412,6 +275514,7 @@ github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsI
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|GetBrowseResourceType():*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowsableResourceType
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|getFieldDeserializers():map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|GetFilter():*string
+github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|GetOptimizedBrowse():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|GetOrderBy():*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowseQueryOrder
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|Serialize(writer:SerializationWriter):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetAdditionalData(value:map[string]any):void
@@ -275419,17 +275522,20 @@ github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsI
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetBrowseLocationItemKey(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetBrowseResourceType(value:*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowsableResourceType):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetFilter(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetOptimizedBrowse(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|public|SetOrderBy(value:*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowseQueryOrder):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):Parsable
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetBackingStore():BackingStore
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetBrowseLocationItemKey():*string
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetBrowseResourceType():*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowsableResourceType
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetFilter():*string
+github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetOptimizedBrowse():*bool
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|GetOrderBy():*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowseQueryOrder
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetBackingStore(value:BackingStore):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetBrowseLocationItemKey(value:*string):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetBrowseResourceType(value:*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowsableResourceType):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetFilter(value:*string):void
+github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetOptimizedBrowse(value:*bool):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable::|public|SetOrderBy(value:*iadcd81124412c61e647227ecfc4449d8bba17de0380ddda76f641a29edf2b242.BrowseQueryOrder):void
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable~~>*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder; *ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackedModel; *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 github.com/microsoftgraph/msgraph-sdk-go/.solutions.BackupRestoreBrowseSessionsItemBrowsePostRequestBody~~>BackupRestoreBrowseSessionsItemBrowsePostRequestBodyable

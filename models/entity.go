@@ -114,6 +114,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewAgentIdentityBlueprint(), nil
 				case "#microsoft.graph.agentIdentityBlueprintPrincipal":
 					return NewAgentIdentityBlueprintPrincipal(), nil
+				case "#microsoft.graph.agentRegistration":
+					return NewAgentRegistration(), nil
 				case "#microsoft.graph.agentUser":
 					return NewAgentUser(), nil
 				case "#microsoft.graph.agreement":

@@ -125,6 +125,16 @@ func (m *CopilotPackageRequestInfo) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["packageVersion"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPackageVersion(val)
+		}
+		return nil
+	}
 	res["requestedBy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateEmailAddressFromDiscriminatorValue)
 		if err != nil {
@@ -148,7 +158,7 @@ func (m *CopilotPackageRequestInfo) GetFieldDeserializers() map[string]func(i878
 	return res
 }
 
-// GetIdentifier gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+// GetIdentifier gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
 // returns a *string when successful
 func (m *CopilotPackageRequestInfo) GetIdentifier() *string {
 	val, err := m.GetBackingStore().Get("identifier")
@@ -165,6 +175,19 @@ func (m *CopilotPackageRequestInfo) GetIdentifier() *string {
 // returns a *string when successful
 func (m *CopilotPackageRequestInfo) GetOdataType() *string {
 	val, err := m.GetBackingStore().Get("odataType")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
+// GetPackageVersion gets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package's current or latest version. A null value cannot be used as the required packageVersion for approve.
+// returns a *string when successful
+func (m *CopilotPackageRequestInfo) GetPackageVersion() *string {
+	val, err := m.GetBackingStore().Get("packageVersion")
 	if err != nil {
 		panic(err)
 	}
@@ -246,7 +269,7 @@ func (m *CopilotPackageRequestInfo) SetBackingStore(value ie8677ce2c7e1b4c22e9c3
 	m.backingStore = value
 }
 
-// SetIdentifier sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+// SetIdentifier sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
 func (m *CopilotPackageRequestInfo) SetIdentifier(value *string) {
 	err := m.GetBackingStore().Set("identifier", value)
 	if err != nil {
@@ -257,6 +280,14 @@ func (m *CopilotPackageRequestInfo) SetIdentifier(value *string) {
 // SetOdataType sets the @odata.type property value. The OdataType property
 func (m *CopilotPackageRequestInfo) SetOdataType(value *string) {
 	err := m.GetBackingStore().Set("odataType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetPackageVersion sets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package's current or latest version. A null value cannot be used as the required packageVersion for approve.
+func (m *CopilotPackageRequestInfo) SetPackageVersion(value *string) {
+	err := m.GetBackingStore().Set("packageVersion", value)
 	if err != nil {
 		panic(err)
 	}
@@ -287,6 +318,7 @@ type CopilotPackageRequestInfoable interface {
 	GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore
 	GetIdentifier() *string
 	GetOdataType() *string
+	GetPackageVersion() *string
 	GetRequestedBy() EmailAddressable
 	GetRequestedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetAdditionalMetadata(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
@@ -294,6 +326,7 @@ type CopilotPackageRequestInfoable interface {
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetIdentifier(value *string)
 	SetOdataType(value *string)
+	SetPackageVersion(value *string)
 	SetRequestedBy(value EmailAddressable)
 	SetRequestedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }
